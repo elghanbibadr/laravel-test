@@ -16,7 +16,7 @@ class ProductController extends Controller
         return response()->json($this->loadData());
     }
 
-    public function store($request){    
+    public function store(Request $request){    
 
     $request -> validate([
         "name" => "required",
@@ -27,9 +27,11 @@ class ProductController extends Controller
     $items=$this->loadData();
     $items[]=[
         "id"=>uniqid(),
-        "name"=>$request->$request->name,
+        "name"=>$request->name,
         "quantity"=>$request->quantity,
-        "date"=>date('Y-m-d H:is:s')
+        "price"=>$request->price,
+
+        "date"=>date('Y-m-d H:i:s')
 
     ];
     $jsonPath=storage_path('app/products.json');

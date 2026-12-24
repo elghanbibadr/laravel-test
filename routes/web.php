@@ -5,5 +5,5 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/',[ProductController::class,"index"]);
 Route::get('/products',[ProductController::class,"getItems"]);
-Route::post('/products',[ProductController::class,"addItem"]);
+Route::post('/products',[ProductController::class,"store"]);
 
